@@ -1,0 +1,54 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_tmp/
+.tmp/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Local app data
+data/uploads/*
+data/chroma/*
+data/*.db
+*.sqlite
+*.sqlite3
+
+# Keep local data directories
+!data/uploads/.gitkeep
+!data/chroma/.gitkeep
+
+# Environment files
+.env
+.env.*
+*.env
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build/package artifacts
+build/
+dist/
+*.egg-info/
+
+# Logs and temporary files
+*.log
+*.tmp
+tmp/
+temp/
+
+# Generated test analysis outputs
+training/answer_evaluation/analysis/test_*/

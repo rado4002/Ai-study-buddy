@@ -1,0 +1,5 @@
+concept,proposed_alias,topic,evidence_row_ids,reason,risk_level
+represents data,represent data,Embedding,v2-237,Stem-only wording gap for an embedding concept.,low
+stopping condition,eventually ends,Recursion,v1-027,Termination wording is related but may not imply an explicit base case.,high
+hierarchy,levels,Tree,v1-123,"Levels is a reusable hierarchy expression, but it may be incomplete by itself.",medium
+variable name,label in code,Variable,v2-213,"Label wording may express naming, but it does not imply stored value reference.",medium

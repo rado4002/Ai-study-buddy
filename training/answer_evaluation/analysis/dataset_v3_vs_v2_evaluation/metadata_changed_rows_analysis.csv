@@ -1,0 +1,6 @@
+id,topic,changed_fields,v2_key_concepts,v3_key_concepts,v2_missing_concepts,v3_missing_concepts,benchmark_clarity_note
+v1-039,Function,missing_concepts,reusable block; code; task,reusable block; code; task,reusable; task,reusable block; task,Approved metadata aligns missing concepts with evaluator-visible key concept wording.
+v1-069,Class/Object,missing_concepts,object instance; class; data; behavior,object instance; class; data; behavior,instance; class; behavior,object instance; class; behavior,Approved metadata aligns missing concepts with evaluator-visible key concept wording.
+v1-135,Sorting,missing_concepts,arrange data; chosen order; ascending or descending,arrange data; chosen order; ascending or descending,arrange; order,arrange data; chosen order,Approved metadata aligns missing concepts with evaluator-visible key concept wording.
+v1-141,Sorting,missing_concepts,compare values; relative order; sorting algorithm,compare values; relative order; sorting algorithm,relative order; compare,compare values; relative order,Approved metadata aligns missing concepts with evaluator-visible key concept wording.
+v1-159,Variable,missing_concepts,named storage; value; program,named storage; value; program,storage; value,named storage; value,Approved metadata aligns missing concepts with evaluator-visible key concept wording.

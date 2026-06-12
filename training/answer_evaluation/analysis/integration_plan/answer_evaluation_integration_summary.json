@@ -1,0 +1,43 @@
+{
+  "current_workflow": [
+    "User uploads PDF/DOCX/TXT.",
+    "App extracts and chunks text.",
+    "Embeddings and ChromaDB retrieval are prepared.",
+    "Quiz Mode generates grounded quiz questions from retrieved chunks.",
+    "Learner submits an answer per question.",
+    "Current correction flow calls services.quiz.correct_answer, which uses the LLM and source context.",
+    "App persists QuizResult and updates weak-topic tracking from the correction status."
+  ],
+  "files_to_keep_untouched_in_step37": [
+    "training/answer_evaluation/datasets/cs_short_answer_dataset_v2.csv",
+    "training/answer_evaluation/datasets/cs_short_answer_dataset_v3.csv",
+    "training/answer_evaluation/analysis/benchmark_freeze/answer_evaluation_benchmark_manifest.json",
+    "services/answer_evaluation/concept_coverage.py",
+    "services/answer_evaluation/hybrid_evaluator.py"
+  ],
+  "frozen_benchmark": {
+    "dataset_path": "training/answer_evaluation/datasets/cs_short_answer_dataset_v3.csv",
+    "freeze_decision": "freeze_v3_now_with_documented_limitations",
+    "known_limitations": [
+      "v3 is no longer class-balanced: MISSING_KEY_CONCEPT has 31 rows and INCORRECT has 49 rows.",
+      "v2 remains the rollback baseline and should not be overwritten.",
+      "Future alias changes are not included in this frozen benchmark."
+    ],
+    "name": "cs_short_answer_dataset_v3_reviewed_benchmark",
+    "rollback_dataset_path": "training/answer_evaluation/datasets/cs_short_answer_dataset_v2.csv",
+    "row_count": 240,
+    "v3_sha256": "8a6ab76a2c5fd29c4de5f59211d298579bf4de7346549d8b7cb11289234ea673"
+  },
+  "planning_only": true,
+  "purpose": "Plan Answer Evaluation integration into the current local-first AI Study Buddy MVP.",
+  "recommended_integration_boundary": "services layer before Streamlit UI rendering",
+  "recommended_integration_point": "After a learner submits a quiz answer and before save_answer_correction persists QuizResult.",
+  "recommended_step37_files": [
+    "services/answer_evaluation/answer_evaluation_service.py",
+    "services/quiz.py",
+    "app.py",
+    "tests/test_quiz.py",
+    "tests/test_answer_evaluation_service.py",
+    "tests/test_quiz_repository.py"
+  ]
+}

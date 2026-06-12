@@ -1,0 +1,15 @@
+metric,value
+total_rows_prepared,29
+metadata_proposal_rows,5
+alias_proposal_rows,4
+label_review_rows,18
+likely_classifier_rows,9
+no_safe_automatic_fix_rows,20
+high_priority_rows,9
+medium_priority_rows,2
+low_priority_rows,18
+diagnosis:classifier_likely_needed,9
+diagnosis:metadata_key_concepts_too_narrow,5
+diagnosis:metadata_missing_alias_needed,4
+diagnosis:semantic_related_but_literal_concepts_absent,2
+diagnosis:student_answer_has_no_usable_concept_signal,9

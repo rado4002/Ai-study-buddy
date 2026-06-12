@@ -1,0 +1,10 @@
+id,current_label,approved_label,confidence,reviewer_notes,safe_to_apply
+v1-057,INCORRECT,INCORRECT,high,Syntax answer does not explain why a stopping condition is needed.,yes
+v1-063,INCORRECT,INCORRECT,high,Says both are OOP terms but misses blueprint-instance relationship.,yes
+v1-081,INCORRECT,INCORRECT,high,Too vague: any search can look at an element; no middle/target evidence.,yes
+v1-111,INCORRECT,INCORRECT,high,List in memory misses node and pointer structure.,yes
+v1-165,INCORRECT,INCORRECT,high,Code that runs misses finite step-by-step problem-solving procedure.,yes
+v1-183,INCORRECT,INCORRECT,high,Kind of machine learning is too vague and misses labeled examples/targets.,yes
+v2-201,INCORRECT,INCORRECT,high,Connects classes together misses shared behavior/reuse reason.,yes
+v2-207,INCORRECT,INCORRECT,high,Organized code is too broad and misses protection/controlled access.,yes
+v2-219,INCORRECT,INCORRECT,high,Has steps but misses finite/stopping requirement.,yes

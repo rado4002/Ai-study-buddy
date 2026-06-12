@@ -1,0 +1,194 @@
+{
+  "exact_integration_point": {
+    "code_block": "inside the Check answer button handler, after learner_answer is stripped and before save_answer_correction is called",
+    "constraints": [
+      "after student answer submission",
+      "before correction persistence",
+      "behind services/answer_evaluation/quiz_adapter.py",
+      "not inside quiz generation",
+      "not inside RAG",
+      "not inside prompt generation"
+    ],
+    "current_call_to_replace_or_wrap": "services.quiz.correct_answer(...)",
+    "file": "app.py",
+    "function": "render_quiz_output"
+  },
+  "fallback_rules": [
+    "If Answer Evaluation raises an exception, call the existing services.quiz.correct_answer path.",
+    "If reference_answer is missing, call the existing services.quiz.correct_answer path.",
+    "If question text is missing, preserve existing QuizError/correction failure behavior or fall back to correct_answer if it can validate.",
+    "If student answer is empty, keep the existing app.py warning and do not call the adapter.",
+    "If evaluator returns an unknown label, map to incorrect and include an unknown-label diagnostic.",
+    "If semantic model is unavailable, rely on HybridAnswerEvaluator internal semantic fallback behavior; if evaluation still fails, call correct_answer.",
+    "If adapter mapping fails, call correct_answer and do not persist partial adapter output."
+  ],
+  "files_definitely_changed_in_step37": [
+    "services/answer_evaluation/quiz_adapter.py",
+    "tests/test_answer_evaluation_quiz_adapter.py",
+    "app.py"
+  ],
+  "files_forbidden_to_change_in_step37": [
+    "training/answer_evaluation/datasets/cs_short_answer_dataset_v2.csv",
+    "training/answer_evaluation/datasets/cs_short_answer_dataset_v3.csv",
+    "training/answer_evaluation/analysis/benchmark_freeze/answer_evaluation_benchmark_manifest.json",
+    "services/answer_evaluation/concept_coverage.py",
+    "services/answer_evaluation/hybrid_evaluator.py",
+    "prompts.py",
+    "services/rag.py",
+    "services/llm.py",
+    "database.py"
+  ],
+  "files_possibly_changed_in_step37": [
+    "services/quiz.py",
+    "tests/test_quiz.py",
+    "tests/test_quiz_repository.py",
+    "tests/test_answer_evaluation_service.py"
+  ],
+  "frozen_benchmark": {
+    "dataset_path": "training/answer_evaluation/datasets/cs_short_answer_dataset_v3.csv",
+    "freeze_decision": "freeze_v3_now_with_documented_limitations",
+    "name": "cs_short_answer_dataset_v3_reviewed_benchmark",
+    "rollback_dataset_path": "training/answer_evaluation/datasets/cs_short_answer_dataset_v2.csv"
+  },
+  "open_questions": [
+    "Subject name is not currently passed into render_quiz_output, so subject should remain optional unless Step 37 safely threads it through.",
+    "No explicit key-concept list is available on generated quiz questions, so HybridAnswerEvaluator may run without topic-specific key_concepts unless a future approved source is added.",
+    "Current QuizResult.score persistence is status-derived in app.py, not evaluator-score-derived; Step 37 should decide whether to preserve this for compatibility."
+  ],
+  "output_mapping": {
+    "confidence_mapping": "Record confidence in diagnostic_notes and raw_evaluation only.",
+    "feedback_mapping": "EvaluationResult.feedback goes to correction['feedback'] and learner-visible explanation or notes.",
+    "label_to_status": {
+      "CORRECT": "correct",
+      "INCORRECT": "incorrect",
+      "MISCONCEPTION": "incorrect",
+      "MISSING_KEY_CONCEPT": "partial",
+      "OFF_TOPIC": "incorrect",
+      "PARTIALLY_CORRECT": "partial"
+    },
+    "missing_concepts_mapping": "Join EvaluationResult.missing_concepts into what_is_missing_or_confused and diagnostic_notes.",
+    "not_persisted_yet": [
+      "dedicated evaluator_label column",
+      "dedicated confidence column",
+      "dedicated missing_concepts column"
+    ],
+    "persisted_now": [
+      "status",
+      "question metadata",
+      "expected_answer",
+      "explanation",
+      "recommended_next_step",
+      "diagnostic_notes"
+    ],
+    "score_mapping": "Use existing app.py QUIZ_STATUS_SCORES for persisted QuizResult.score in Step 37 unless app.py persistence is explicitly refactored."
+  },
+  "planning_only": true,
+  "proposed_adapter_file": "services/answer_evaluation/quiz_adapter.py",
+  "proposed_adapter_functions": [
+    {
+      "calls_evaluator_service": false,
+      "error_behavior": "Raise QuizError or ValueError for missing question, missing reference answer, or empty student answer so caller can use fallback.",
+      "name": "build_answer_evaluation_input_from_quiz",
+      "pure_logic": true,
+      "purpose": "Build AnswerEvaluationInput from a generated quiz question and learner answer."
+    },
+    {
+      "calls_evaluator_service": false,
+      "error_behavior": "Unknown labels map to incorrect and should be recorded in diagnostic notes.",
+      "name": "map_evaluation_label_to_quiz_status",
+      "pure_logic": true,
+      "purpose": "Map six EvaluationLabel values to existing quiz statuses."
+    },
+    {
+      "calls_evaluator_service": false,
+      "error_behavior": "Missing optional diagnostics produce empty strings or empty lists, not crashes.",
+      "name": "map_evaluation_result_to_correction_payload",
+      "pure_logic": true,
+      "purpose": "Convert EvaluationResult to the existing correction dictionary shape used by app.py."
+    },
+    {
+      "calls_evaluator_service": true,
+      "error_behavior": "Let caller fall back to existing correct_answer path on evaluator construction or evaluation failure.",
+      "name": "evaluate_quiz_answer",
+      "pure_logic": false,
+      "purpose": "Orchestrate input construction, AnswerEvaluationService invocation, and correction payload mapping."
+    }
+  ],
+  "purpose": "Step 36B hardens the Answer Evaluation integration design before Step 37 implementation.",
+  "required_input_fields": [
+    {
+      "example": "Why does binary search need sorted input?",
+      "fallback": "fallback to existing LLM correction if missing",
+      "field": "question",
+      "required": true,
+      "source": "question.get('question', '') in app.py render_quiz_output"
+    },
+    {
+      "example": "Sorted input lets each comparison discard half safely.",
+      "fallback": "fallback to existing LLM correction if missing",
+      "field": "reference_answer",
+      "required": true,
+      "source": "question.get('expected_answer') or question.get('answer')"
+    },
+    {
+      "example": "Because the list is ordered.",
+      "fallback": "existing empty-answer warning before adapter call",
+      "field": "student_answer",
+      "required": true,
+      "source": "st.session_state[answer_key].strip()"
+    },
+    {
+      "example": "Computer Science",
+      "fallback": "None until Step 37 explicitly threads a subject name safely",
+      "field": "subject",
+      "required": false,
+      "source": "not currently passed to render_quiz_output"
+    },
+    {
+      "example": "Binary Search",
+      "fallback": "Quiz answer",
+      "field": "topic",
+      "required": false,
+      "source": "question.get('topic') or question.get('skill_tested')"
+    },
+    {
+      "example": "medium",
+      "fallback": "None",
+      "field": "difficulty",
+      "required": false,
+      "source": "question.get('difficulty')"
+    },
+    {
+      "example": "University CS",
+      "fallback": "None or empty profile string",
+      "field": "learning_level",
+      "required": false,
+      "source": "profile.name if profile else quiz.get('profile', '')"
+    }
+  ],
+  "step37_acceptance_criteria": [
+    "learner can submit a quiz answer",
+    "Answer Evaluation is called through adapter only",
+    "existing quiz generation still works",
+    "existing persistence still works",
+    "current UI does not break",
+    "mapped status is saved correctly",
+    "evaluator diagnostics are preserved in an existing-safe field or intentionally not persisted yet",
+    "fallback path works",
+    "all relevant tests pass"
+  ],
+  "test_checklist": [
+    "adapter input construction",
+    "label-to-status mapping",
+    "evaluation result to correction payload mapping",
+    "missing reference answer fallback",
+    "empty student answer behavior",
+    "evaluator exception fallback",
+    "app flow still works when evaluator is unavailable",
+    "existing quiz tests remain passing",
+    "existing answer evaluation tests remain passing",
+    "database schema is unchanged",
+    "datasets are unchanged",
+    "evaluator logic is unchanged"
+  ]
+}

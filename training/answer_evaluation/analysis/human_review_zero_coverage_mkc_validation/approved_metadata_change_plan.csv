@@ -1,0 +1,6 @@
+id,current_key_concepts,approved_key_concepts,current_missing_concepts,approved_missing_concepts,confidence,reviewer_notes,safe_to_apply
+v1-039,reusable block; code; task,reusable block; code; task,reusable block; task,reusable block; task,high,Named program part is related; keep label and clarify reusable block/task concepts.,yes
+v1-069,object instance; class; data; behavior,object instance; class; data; behavior,object instance; class; behavior,object instance; class; behavior,high,Mentions information/data but misses object-as-instance and behavior.,yes
+v1-135,arrange data; chosen order; ascending or descending,arrange data; chosen order; ascending or descending,arrange data; chosen order,arrange data; chosen order,high,Changes data is related but misses ordering; metadata can be clearer.,yes
+v1-141,compare values; relative order; sorting algorithm,compare values; relative order; sorting algorithm,compare values; relative order,compare values; relative order,high,Looks at values is related but misses comparison purpose and relative order.,yes
+v1-159,named storage; value; program,named storage; value; program,named storage; value,named storage; value,high,Word in code suggests naming but misses storage/value; refine concepts only.,yes

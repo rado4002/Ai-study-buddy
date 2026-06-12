@@ -1,0 +1,54 @@
+{
+  "date_time_generated": "2026-06-12T09:56:09.708778+00:00",
+  "freeze_decision": "freeze_v3_now_with_documented_limitations",
+  "freeze_reason": "Semantic evaluation is available, integrity checks pass, v3 reflects approved human dataset cleanup, and remaining class-balance and OFF_TOPIC-boundary issues can be documented as known limitations.",
+  "frozen_benchmark_dataset_path": "training/answer_evaluation/datasets/cs_short_answer_dataset_v3.csv",
+  "frozen_benchmark_name": "cs_short_answer_dataset_v3_reviewed_benchmark",
+  "hybrid_metrics_summary": {
+    "accuracy": {
+      "delta": "0.037500",
+      "v2": "0.575000",
+      "v3": "0.612500"
+    },
+    "macro_f1": {
+      "delta": "0.021980",
+      "v2": "0.553076",
+      "v3": "0.575056"
+    }
+  },
+  "known_limitations": [
+    "v3 is no longer class-balanced: MISSING_KEY_CONCEPT has 31 rows and INCORRECT has 49 rows.",
+    "v2 remains the rollback baseline and should not be overwritten.",
+    "Future alias changes are not included in this frozen benchmark."
+  ],
+  "label_distribution": {
+    "CORRECT": 40,
+    "INCORRECT": 49,
+    "MISCONCEPTION": 40,
+    "MISSING_KEY_CONCEPT": 31,
+    "OFF_TOPIC": 40,
+    "PARTIALLY_CORRECT": 40
+  },
+  "rollback_dataset_path": "training/answer_evaluation/datasets/cs_short_answer_dataset_v2.csv",
+  "row_count": 240,
+  "semantic_metrics_summary": {
+    "accuracy": {
+      "delta": "0.020833",
+      "v2": "0.408333",
+      "v3": "0.429167"
+    },
+    "macro_f1": {
+      "delta": "0.007453",
+      "v2": "0.325924",
+      "v3": "0.333376"
+    }
+  },
+  "source_decision_documents": [
+    "docs/answer_evaluation_human_review_implementation_results.md",
+    "docs/answer_evaluation_dataset_v3_evaluation.md",
+    "docs/answer_evaluation_benchmark_freeze_decision_gate.md",
+    "training/answer_evaluation/analysis/dataset_v3_vs_v2_evaluation/benchmark_freeze_decision_gate.csv"
+  ],
+  "v2_sha256": "f5e82402fb993f741a5dce1be4a7ccfb8bc9d9ab8ffacdc066d374a4d106bf57",
+  "v3_sha256": "8a6ab76a2c5fd29c4de5f59211d298579bf4de7346549d8b7cb11289234ea673"
+}

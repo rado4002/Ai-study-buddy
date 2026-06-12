@@ -1,0 +1,30 @@
+id,topic,priority,reason,recommended_reviewer_action
+v1-003,Stack,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-015,Queue,medium,"The answer is related, but there is no literal concept coverage, so the row may need a label decision.",Check whether the row should stay MISSING_KEY_CONCEPT or move to INCORRECT.
+v1-021,Queue,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-027,Recursion,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-033,Recursion,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-039,Function,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-057,Loop,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v1-063,Class/Object,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v1-069,Class/Object,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-081,Binary Search,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v1-099,Array,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-111,Linked List,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v1-117,Linked List,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-123,Tree,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-129,Graph,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-135,Sorting,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-141,Sorting,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-147,Inheritance,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-159,Variable,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v1-165,Algorithm,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v1-171,Database Table,medium,"The answer is related, but there is no literal concept coverage, so the row may need a label decision.",Check whether the row should stay MISSING_KEY_CONCEPT or move to INCORRECT.
+v1-177,Foreign Key,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v1-183,Supervised Learning,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v2-201,Inheritance,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v2-207,Encapsulation,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v2-213,Variable,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.
+v2-219,Algorithm,low,The student answer is too weak or vague for a safe automatic fix.,Decide whether to relabel as INCORRECT or leave as a known limitation.
+v2-231,Foreign Key,low,The row likely needs learned judgment later rather than another rule tweak now.,Mark this row for classifier planning and do not encode a rule immediately.
+v2-237,Embedding,high,"A low-risk metadata or alias proposal already exists, so this row is worth immediate human review.",Review the proposed metadata or alias change and decide whether the row should remain MISSING_KEY_CONCEPT.

@@ -1,0 +1,5 @@
+metric,value
+recommendation,freeze_v3_but_keep_known_limitations_documented
+rationale,"v3 preserves row identity, applies only approved dataset cleanup, improves hybrid accuracy by label cleanup, and leaves evaluator logic unchanged."
+hybrid_accuracy_delta,0.037500
+label_changes_improve_hybrid_match,true

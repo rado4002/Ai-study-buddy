@@ -1,0 +1,10 @@
+metric,value
+v2_row_count,240
+v3_row_count,240
+row_count_match,true
+stable_identifiers_match,true
+changed_rows,14
+label_changed_rows,9
+metadata_changed_rows,5
+alias_changes,0
+deferred_rows_unchanged,true

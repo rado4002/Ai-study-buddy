@@ -1,0 +1,10 @@
+id,topic,current_label,approved_label,current_score,proposed_score_if_any,reviewer_confidence,reviewer_notes,safe_to_apply,implementation_note
+v1-057,Loop,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Syntax answer does not explain why a stopping condition is needed.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v1-063,Class/Object,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Says both are OOP terms but misses blueprint-instance relationship.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v1-081,Binary Search,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Too vague: any search can look at an element; no middle/target evidence.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v1-111,Linked List,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,List in memory misses node and pointer structure.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v1-165,Algorithm,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Code that runs misses finite step-by-step problem-solving procedure.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v1-183,Supervised Learning,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Kind of machine learning is too vague and misses labeled examples/targets.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v2-201,Inheritance,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Connects classes together misses shared behavior/reuse reason.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v2-207,Encapsulation,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Organized code is too broad and misses protection/controlled access.,yes,Apply approved label in a new dataset version only; leave score unchanged.
+v2-219,Algorithm,MISSING_KEY_CONCEPT,INCORRECT,0.52,,high,Has steps but misses finite/stopping requirement.,yes,Apply approved label in a new dataset version only; leave score unchanged.

@@ -1,0 +1,6 @@
+id,topic,current_key_concepts,proposed_key_concepts,current_missing_concepts,proposed_missing_concepts,reason,risk_level
+v1-039,Function,reusable block; code; task,reusable block; code; task,reusable; task,reusable block; code; task,Align expected missing_concepts with evaluator-visible key concept names.,medium
+v1-069,Class/Object,object instance; class; data; behavior,object instance; class; data; behavior,instance; class; behavior,object instance; class; data; behavior,Align expected missing_concepts with evaluator-visible key concept names.,medium
+v1-135,Sorting,arrange data; chosen order; ascending or descending,arrange data; chosen order; ascending or descending,arrange; order,arrange data; chosen order; ascending or descending,Align expected missing_concepts with evaluator-visible key concept names.,medium
+v1-141,Sorting,compare values; relative order; sorting algorithm,compare values; relative order; sorting algorithm,relative order; compare,compare values; relative order; sorting algorithm,Align expected missing_concepts with evaluator-visible key concept names.,medium
+v1-159,Variable,named storage; value; program,named storage; value; program,storage; value,named storage; value; program,Align expected missing_concepts with evaluator-visible key concept names.,medium

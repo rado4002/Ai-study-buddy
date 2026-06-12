@@ -1,0 +1,7 @@
+candidate,policy,accuracy,correct_f1,partially_correct_f1,missing_key_concept_f1,misconception_f1,incorrect_f1,off_topic_precision,off_topic_recall,off_topic_f1,true_offtopic_recall
+current_best_control,misconception_pattern_expansion_v2,0.504,0.533,0.214,0.111,0.947,0.432,0.455,1.000,0.625,1.000
+off_topic_strict_unrelated_v2,off_topic_strict_unrelated_v2,0.521,0.483,0.267,0.108,0.947,0.387,0.755,1.000,0.860,1.000
+off_topic_related_fallback_incorrect_v2,off_topic_related_fallback_incorrect_v2,0.521,0.483,0.267,0.108,0.947,0.387,0.755,1.000,0.860,1.000
+off_topic_concept_overlap_guard_v2,off_topic_concept_overlap_guard_v2,0.521,0.483,0.267,0.108,0.947,0.387,0.755,1.000,0.860,1.000
+off_topic_semantic_margin_guard_v2,off_topic_semantic_margin_guard_v2,0.521,0.483,0.267,0.108,0.947,0.387,0.755,1.000,0.860,1.000
+off_topic_combined_guard_v2,off_topic_combined_guard_v2,0.517,0.483,0.267,0.108,0.947,0.373,0.741,1.000,0.851,1.000

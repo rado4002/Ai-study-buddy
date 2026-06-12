@@ -1,0 +1,32 @@
+{
+  "step": "38",
+  "purpose": "Validate the end-to-end integrated quiz answer evaluation workflow without changing evaluator, dataset, benchmark, prompt, RAG, LLM, quiz generation, UI, or database schema behavior.",
+  "success_path_validated": true,
+  "fallback_path_validated": true,
+  "empty_answer_path_validated": true,
+  "missing_reference_path_validated": true,
+  "persistence_validated": true,
+  "weak_topic_behavior_validated": true,
+  "ui_contract_validated": true,
+  "database_schema_unchanged": true,
+  "datasets_unchanged": true,
+  "benchmark_manifest_unchanged": true,
+  "evaluator_logic_unchanged": true,
+  "prompts_rag_llm_quiz_generation_unchanged": true,
+  "runtime_model_loading_notes": "Importing app.py does not eagerly load sentence_transformers or download semantic models. The default adapter path constructs HybridAnswerEvaluator with SimilarityAnswerEvaluator(use_semantic_model=False). Semantic model loading would occur only if a semantic evaluator is injected in a future change.",
+  "validation_tests": [
+    "tests/test_answer_evaluation_end_to_end_integration.py",
+    "tests/test_answer_evaluation_quiz_adapter.py",
+    "tests/test_answer_evaluation_service.py",
+    "tests/test_answer_evaluation_contract.py",
+    "tests/test_quiz.py",
+    "tests/test_quiz_repository.py",
+    "tests/test_answer_evaluation_integration_design_hardening.py"
+  ],
+  "known_limitations": [
+    "Validation uses focused function-level Streamlit harnesses rather than a full browser-driven Streamlit session.",
+    "If adapter evaluation and existing LLM fallback correction both fail, the app reports the existing correction_failure error and does not save a correction.",
+    "The local test environment emits a pytest cache ACL warning because .pytest_cache is not writable."
+  ],
+  "recommendation": "Proceed to Step 39: document the actual integrated architecture, including the quiz adapter boundary, fallback behavior, correction payload contract, SQLite persistence, weak-topic tracking, and local-first runtime constraints."
+}

@@ -1,0 +1,2 @@
+id,topic,concept,approved_aliases,reviewer_confidence,reviewer_notes,risk_level,safe_to_apply,implementation_note
+v1-027,Recursion,stopping condition,stopping condition -> eventually ends,high,"Eventually ends is a reusable stopping-condition phrase, but answer still misses base case.",low,yes,Preview only; consider applying separately to concept_coverage.py after dataset changes.

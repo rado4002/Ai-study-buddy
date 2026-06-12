@@ -1,0 +1,22 @@
+metric,value
+semantic_available,true
+semantic_model,all-MiniLM-L6-v2
+semantic_metrics_produced,true
+semantic_availability_note,Semantic evaluation can run from locally available model files.
+row_count_match,true
+stable_identifiers_match,true
+changed_rows,14
+label_changes,9
+metadata_changes,5
+alias_changes,0
+deferred_rows_unchanged,true
+v3_balanced_40_each,false
+v3_class_count_range,18
+hybrid_accuracy_delta,0.037500
+hybrid_macro_f1_delta,0.021980
+label_changes_matching_new_label,9
+off_topic_predictions_after_relabel,0
+issue_type,mainly_evaluator_limitation_with_documented_dataset_imbalance
+freeze_decision,freeze_v3_now_with_documented_limitations
+freeze_decision_rationale,"Semantic evaluation is available, integrity checks pass, v3 reflects approved human dataset cleanup, and remaining class-balance and OFF_TOPIC-boundary issues can be documented as known limitations."
+step_35_recommendation,Freeze v3 as the reviewed benchmark with documented limitations and keep v2 as rollback baseline.

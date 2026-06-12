@@ -1,0 +1,6 @@
+candidate,changed_rows,improvements,regressions,changed_errors,offtopic_rescue_tradeoffs,rescued_related_answers,correct_regressions,correct_to_missing_key_concept,correct_to_partially_correct
+off_topic_combined_guard_v2,38,6,3,0,29,35,2,2,0
+off_topic_concept_overlap_guard_v2,37,6,2,0,29,35,2,2,0
+off_topic_related_fallback_incorrect_v2,37,6,2,0,29,35,2,2,0
+off_topic_semantic_margin_guard_v2,37,6,2,0,29,35,2,2,0
+off_topic_strict_unrelated_v2,37,6,2,0,29,35,2,2,0

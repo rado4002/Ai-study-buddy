@@ -1,0 +1,3 @@
+dataset_version,total_rows,min_class_count,max_class_count,class_count_range,balanced_40_each
+v2,240,40,40,0,true
+v3,240,31,49,18,false

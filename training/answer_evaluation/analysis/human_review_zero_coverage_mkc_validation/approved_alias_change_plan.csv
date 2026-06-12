@@ -1,0 +1,2 @@
+id,concept,approved_aliases,confidence,reviewer_notes,risk_level,safe_to_apply
+v1-027,MISSING_KEY_CONCEPT,stopping condition -> eventually ends,high,"Eventually ends is a reusable stopping-condition phrase, but answer still misses base case.",low,yes

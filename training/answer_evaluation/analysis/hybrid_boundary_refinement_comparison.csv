@@ -1,0 +1,7 @@
+candidate,policy,accuracy,correct_f1,partially_correct_f1,missing_key_concept_f1,misconception_f1,incorrect_f1,off_topic_f1
+current_best_control,combined_semantic_hybrid,0.438,0.533,0.211,0.103,0.667,0.392,0.625
+off_topic_boundary_relaxed,off_topic_boundary_relaxed,0.454,0.483,0.262,0.100,0.667,0.383,0.792
+missing_concept_conservative_v2,missing_concept_conservative_v2,0.438,0.483,0.279,0.000,0.667,0.392,0.625
+concept_alias_expansion_v2,concept_alias_expansion_v2,0.446,0.533,0.241,0.123,0.667,0.409,0.625
+misconception_pattern_expansion_v2,misconception_pattern_expansion_v2,0.504,0.533,0.214,0.111,0.947,0.432,0.625
+combined_boundary_refinement_v2,combined_boundary_refinement_v2,0.542,0.533,0.349,0.000,0.947,0.430,0.792

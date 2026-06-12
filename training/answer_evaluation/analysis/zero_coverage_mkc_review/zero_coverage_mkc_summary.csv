@@ -1,0 +1,14 @@
+metric,value
+total_targeted_rows,29
+safe_metadata_fix_count,5
+alias_candidate_count,4
+dataset_label_review_count,18
+classifier_needed_count,9
+known_limitation_count,0
+diagnosis:classifier_likely_needed,9
+diagnosis:expected_label_may_be_too_generous,0
+diagnosis:leave_as_known_limitation,0
+diagnosis:metadata_key_concepts_too_narrow,5
+diagnosis:metadata_missing_alias_needed,4
+diagnosis:semantic_related_but_literal_concepts_absent,2
+diagnosis:student_answer_has_no_usable_concept_signal,9

@@ -1,0 +1,7 @@
+candidate,policy,accuracy,total_errors,correct_precision,correct_recall,correct_f1,partially_correct_f1,missing_key_concept_f1,misconception_f1,incorrect_f1,off_topic_precision,off_topic_recall,off_topic_f1,true_offtopic_recall,passes_hard_gates
+current_best_control,misconception_pattern_expansion_v2,0.504,119,0.800,0.400,0.533,0.214,0.111,0.947,0.432,0.455,1.000,0.625,1.000,true
+best_offtopic_candidate_replay,off_topic_strict_unrelated_v2,0.521,115,0.778,0.350,0.483,0.267,0.108,0.947,0.387,0.755,1.000,0.860,1.000,false
+correct_guard_then_offtopic_relaxation,correct_guard_then_offtopic_relaxation,0.546,109,0.722,0.650,0.684,0.276,0.125,0.857,0.387,0.755,1.000,0.860,1.000,false
+semantic_correct_margin_guard,semantic_correct_margin_guard,0.575,102,0.778,0.700,0.737,0.281,0.097,0.947,0.397,0.755,1.000,0.860,1.000,true
+concept_supported_correct_guard,concept_supported_correct_guard,0.554,107,0.815,0.550,0.657,0.271,0.121,0.947,0.387,0.755,1.000,0.860,1.000,true
+correct_preserving_offtopic_combined,correct_preserving_offtopic_combined,0.567,104,0.867,0.650,0.743,0.276,0.125,0.947,0.373,0.741,1.000,0.851,1.000,true

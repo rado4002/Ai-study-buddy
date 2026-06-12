@@ -1,0 +1,19 @@
+id,topic,current_label,suggested_review_label,reason,risk_level
+v1-003,Stack,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-021,Queue,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-033,Recursion,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-057,Loop,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v1-063,Class/Object,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v1-081,Binary Search,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v1-099,Array,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-111,Linked List,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v1-117,Linked List,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-129,Graph,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-147,Inheritance,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-165,Algorithm,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v1-177,Foreign Key,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high
+v1-183,Supervised Learning,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v2-201,Inheritance,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v2-207,Encapsulation,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v2-219,Algorithm,MISSING_KEY_CONCEPT,INCORRECT,Semantic evidence is weak and no expected concepts were detected; the answer may be too vague for a safe metadata or rule fix.,medium
+v2-231,Foreign Key,MISSING_KEY_CONCEPT,HUMAN_REVIEW,"The answer is in a middle semantic range with no literal concept evidence, which fixed rules cannot separate reliably.",high

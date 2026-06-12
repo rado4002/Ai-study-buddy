@@ -1,0 +1,312 @@
+{
+  "step": "39",
+  "purpose": "Ground the integrated architecture documentation in actual code, tests, docs, and generated evidence after Step 38.",
+  "status_values": [
+    "implemented",
+    "integrated",
+    "validated",
+    "evidence_only",
+    "future_extension",
+    "limitation",
+    "not_found"
+  ],
+  "components": [
+    {
+      "component_name": "Streamlit UI",
+      "implementation_status": "validated",
+      "responsibility": "Provides local UI for language/profile/subject selection, document upload, processing status, lesson map, explanation, quiz, answer checking, weak-topic review, and ask mode.",
+      "actual_files": ["app.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_end_to_end_integration.py", "tests/test_answer_evaluation_quiz_adapter.py", "docs/answer_evaluation_end_to_end_validation.md"],
+      "limitations": ["No browser-driven Streamlit E2E validation is present; Step 38 used function-level harnesses."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "profile handling",
+      "implementation_status": "implemented",
+      "responsibility": "Creates and selects Secondary School and University CS profiles and passes profile names into prompts and answer evaluation learning_level.",
+      "actual_files": ["app.py", "models.py", "repositories/profile_repository.py", "prompts.py"],
+      "tests_evidence": ["tests/test_rag.py", "tests/test_quiz.py", "tests/test_answer_evaluation_quiz_adapter.py"],
+      "limitations": ["Profiles are fixed local rows, not an auth or multi-user account system."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "subject/document selection",
+      "implementation_status": "implemented",
+      "responsibility": "Lets the user create/select a subject and attaches uploaded documents to subject records.",
+      "actual_files": ["app.py", "models.py", "repositories/subject_repository.py", "repositories/document_repository.py", "database.py"],
+      "tests_evidence": ["tests/test_database.py", "tests/test_document_repository.py"],
+      "limitations": ["Subject is not currently threaded into quiz answer evaluation from render_quiz_output."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "PDF/document upload",
+      "implementation_status": "implemented",
+      "responsibility": "Accepts PDF, DOCX, and TXT files, saves them under data/uploads, and rejects unsupported or empty files.",
+      "actual_files": ["app.py", "config.py", "services/text_extractor.py"],
+      "tests_evidence": ["tests/test_text_extractor.py", "tests/test_config.py"],
+      "limitations": ["No OCR, video, YouTube, or image upload pipeline is implemented."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "text extraction",
+      "implementation_status": "implemented",
+      "responsibility": "Extracts text from PDF via PyMuPDF, DOCX via python-docx, and TXT via UTF-8 reading; preserves PDF page numbers where available.",
+      "actual_files": ["services/text_extractor.py"],
+      "tests_evidence": ["tests/test_text_extractor.py"],
+      "limitations": ["OCR is not implemented; scanned PDFs without embedded text are not handled."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "chunking",
+      "implementation_status": "implemented",
+      "responsibility": "Splits extracted page text into overlapping chunks with document, subject, file, page, and chunk metadata.",
+      "actual_files": ["services/chunker.py", "config.py"],
+      "tests_evidence": ["tests/test_chunker.py"],
+      "limitations": ["Chunking is deterministic fixed-size text chunking, not semantic sectioning."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "embedding",
+      "implementation_status": "implemented",
+      "responsibility": "Generates local sentence-transformers embeddings for document chunks and query text.",
+      "actual_files": ["services/embeddings.py", "config.py"],
+      "tests_evidence": ["tests/test_embeddings.py"],
+      "limitations": ["Requires local sentence-transformers availability; model loading can fail if dependencies or local model files are unavailable."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "ChromaDB/vector store",
+      "implementation_status": "implemented",
+      "responsibility": "Stores chunk text, embeddings, metadata, and stable chunk ids in a local persistent ChromaDB collection and supports document-scoped search.",
+      "actual_files": ["services/vector_store.py", "config.py"],
+      "tests_evidence": ["tests/test_vector_store.py"],
+      "limitations": ["No cloud vector database or distributed scaling layer is implemented."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "RAG retrieval",
+      "implementation_status": "implemented",
+      "responsibility": "Embeds learner questions/topics, retrieves ChromaDB chunks, and builds grounded prompts for ask mode and explanations.",
+      "actual_files": ["services/rag.py", "prompts.py", "services/embeddings.py", "services/vector_store.py"],
+      "tests_evidence": ["tests/test_rag.py"],
+      "limitations": ["Retrieval quality depends on local embeddings and chunking; no reranker is implemented."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "LLM generation",
+      "implementation_status": "implemented",
+      "responsibility": "Calls a local Ollama /api/generate endpoint with configured model, timeout, and host.",
+      "actual_files": ["services/llm.py", "config.py"],
+      "tests_evidence": ["tests/test_llm.py"],
+      "limitations": ["Requires local Ollama and configured model; no paid API or cloud model fallback is implemented."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "explanations",
+      "implementation_status": "implemented",
+      "responsibility": "Generates grounded explanations from retrieved document chunks using profile-aware prompts.",
+      "actual_files": ["app.py", "services/rag.py", "prompts.py"],
+      "tests_evidence": ["tests/test_rag.py"],
+      "limitations": ["No dedicated explanation persistence table is implemented."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "summaries",
+      "implementation_status": "limitation",
+      "responsibility": "The UI shows a document metadata summary after processing, but no LLM document summarization service is implemented.",
+      "actual_files": ["app.py"],
+      "tests_evidence": [],
+      "limitations": ["No standalone summary generation feature exists in runtime code."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "flashcards",
+      "implementation_status": "not_found",
+      "responsibility": "No flashcard runtime feature was found.",
+      "actual_files": [],
+      "tests_evidence": [],
+      "limitations": ["Flashcards are not part of the current implemented MVP."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "quiz generation",
+      "implementation_status": "implemented",
+      "responsibility": "Retrieves document chunks, builds a grounded quiz prompt, calls the LLM, parses question records, and displays quiz questions.",
+      "actual_files": ["app.py", "services/quiz.py", "prompts.py", "services/embeddings.py", "services/vector_store.py"],
+      "tests_evidence": ["tests/test_quiz.py"],
+      "limitations": ["Generated quiz questions do not include an explicit key_concepts field."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "quiz answer checking",
+      "implementation_status": "validated",
+      "responsibility": "Checks learner answers through the Answer Evaluation adapter first and falls back to LLM correction if adapter evaluation fails.",
+      "actual_files": ["app.py", "services/answer_evaluation/quiz_adapter.py", "services/quiz.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_end_to_end_integration.py", "tests/test_answer_evaluation_quiz_adapter.py"],
+      "limitations": ["If both adapter and LLM fallback fail, the app reports the existing correction_failure error and does not save a correction."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "Answer Evaluation quiz adapter",
+      "implementation_status": "validated",
+      "responsibility": "Converts quiz question dictionaries and learner answers into AnswerEvaluationInput, runs AnswerEvaluationService, maps labels to quiz statuses, and returns the existing correction payload shape.",
+      "actual_files": ["services/answer_evaluation/quiz_adapter.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_quiz_adapter.py", "tests/test_answer_evaluation_end_to_end_integration.py"],
+      "limitations": ["Does not invent key concepts; subject is optional and not currently supplied by app.py render_quiz_output."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "Answer Evaluation service",
+      "implementation_status": "implemented",
+      "responsibility": "Composes an evaluator with deterministic feedback generation and returns EvaluationResult fields from the evaluator plus generated feedback.",
+      "actual_files": ["services/answer_evaluation/answer_evaluation_service.py", "services/answer_evaluation/feedback_generator.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_service.py", "tests/test_answer_evaluation_contract.py"],
+      "limitations": ["Default service alone uses SimilarityAnswerEvaluator; the quiz adapter explicitly supplies HybridAnswerEvaluator for quiz integration."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "hybrid evaluator",
+      "implementation_status": "implemented",
+      "responsibility": "Combines lexical similarity, optional semantic evaluator injection, concept coverage, misconception detection, and policy rules into an EvaluationResult.",
+      "actual_files": ["services/answer_evaluation/hybrid_evaluator.py", "services/answer_evaluation/misconception_detector.py", "services/answer_evaluation/misconception_patterns.py"],
+      "tests_evidence": ["tests/test_hybrid_evaluator.py", "tests/test_hybrid_decision_audit.py"],
+      "limitations": ["Default quiz integration does not supply key_concepts from quiz questions; semantic evaluator is not created unless injected."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "similarity evaluator",
+      "implementation_status": "implemented",
+      "responsibility": "Computes lexical similarity by default and can optionally use a semantic sentence-transformers model when configured with use_semantic_model=True.",
+      "actual_files": ["services/answer_evaluation/similarity_evaluator.py"],
+      "tests_evidence": ["tests/test_similarity_evaluator.py", "tests/test_semantic_baseline_diagnostics.py"],
+      "limitations": ["Semantic loading is optional and exception-tolerant; default constructor does not use semantic model."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "concept coverage",
+      "implementation_status": "implemented",
+      "responsibility": "Checks whether configured key concepts and aliases appear in student answers.",
+      "actual_files": ["services/answer_evaluation/concept_coverage.py"],
+      "tests_evidence": ["tests/test_concept_coverage.py"],
+      "limitations": ["Only works when key concepts are supplied or available by topic policy; generated quiz questions do not provide explicit key_concepts."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "LLM correction fallback",
+      "implementation_status": "validated",
+      "responsibility": "Uses services.quiz.correct_answer and the existing correction prompt/parser when adapter-based Answer Evaluation fails.",
+      "actual_files": ["app.py", "services/quiz.py", "prompts.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_end_to_end_integration.py", "tests/test_answer_evaluation_quiz_adapter.py", "tests/test_quiz.py"],
+      "limitations": ["Requires local Ollama availability and enough context for useful correction."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "correction payload mapping",
+      "implementation_status": "validated",
+      "responsibility": "Maps EvaluationResult into the existing correction dictionary consumed by UI rendering and persistence.",
+      "actual_files": ["services/answer_evaluation/quiz_adapter.py", "app.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_quiz_adapter.py", "tests/test_answer_evaluation_end_to_end_integration.py"],
+      "limitations": ["raw_evaluation is retained in memory payload but not persisted as a dedicated database field."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "SQLite persistence",
+      "implementation_status": "validated",
+      "responsibility": "Stores profiles, subjects, documents, sessions, quiz_results, and weak_topics in a local SQLite database.",
+      "actual_files": ["database.py", "models.py", "repositories/*.py"],
+      "tests_evidence": ["tests/test_database.py", "tests/test_quiz_repository.py", "tests/test_answer_evaluation_end_to_end_integration.py"],
+      "limitations": ["No Answer Evaluation-specific tables or columns were added."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "quiz_results persistence",
+      "implementation_status": "validated",
+      "responsibility": "Saves quiz question, expected answer, learner answer, mapped score, topic, and compact feedback JSON.",
+      "actual_files": ["app.py", "repositories/quiz_repository.py", "database.py", "models.py"],
+      "tests_evidence": ["tests/test_quiz_repository.py", "tests/test_answer_evaluation_end_to_end_integration.py"],
+      "limitations": ["EvaluationResult.score and raw_evaluation are not stored in dedicated columns."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "weak-topic tracking",
+      "implementation_status": "validated",
+      "responsibility": "Creates or updates weak_topics for quiz results with score below passing score and builds weak-topic review payloads from saved quiz history.",
+      "actual_files": ["app.py", "services/quiz.py", "repositories/quiz_repository.py", "services/review.py"],
+      "tests_evidence": ["tests/test_quiz_repository.py", "tests/test_answer_evaluation_end_to_end_integration.py", "tests/test_review.py", "tests/test_app_review.py"],
+      "limitations": ["Weak-topic tracking is local deterministic tracking, not a full analytics dashboard."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "frozen benchmark v3",
+      "implementation_status": "evidence_only",
+      "responsibility": "Reviewed frozen benchmark for answer evaluation evaluation evidence.",
+      "actual_files": ["training/answer_evaluation/datasets/cs_short_answer_dataset_v3.csv", "docs/answer_evaluation_benchmark_freeze.md"],
+      "tests_evidence": ["tests/test_answer_evaluation_benchmark_freeze.py"],
+      "limitations": ["v3 is reviewed but imbalanced: MISSING_KEY_CONCEPT has 31 rows and INCORRECT has 49 rows."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    },
+    {
+      "component_name": "rollback benchmark v2",
+      "implementation_status": "evidence_only",
+      "responsibility": "Rollback baseline retained for comparison and benchmark discipline.",
+      "actual_files": ["training/answer_evaluation/datasets/cs_short_answer_dataset_v2.csv", "training/answer_evaluation/analysis/benchmark_freeze/answer_evaluation_benchmark_manifest.json"],
+      "tests_evidence": ["tests/test_answer_evaluation_benchmark_freeze.py"],
+      "limitations": ["v2 is not runtime logic."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    },
+    {
+      "component_name": "benchmark manifest",
+      "implementation_status": "evidence_only",
+      "responsibility": "Stores freeze decision, dataset paths, hashes, row count, metrics, and known limitations.",
+      "actual_files": ["training/answer_evaluation/analysis/benchmark_freeze/answer_evaluation_benchmark_manifest.json"],
+      "tests_evidence": ["tests/test_answer_evaluation_benchmark_freeze.py", "docs/answer_evaluation_benchmark_freeze.md"],
+      "limitations": ["Not loaded by app.py or runtime evaluation path."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    },
+    {
+      "component_name": "training/evaluation scripts",
+      "implementation_status": "evidence_only",
+      "responsibility": "Generate analysis outputs, compare evaluators, audit errors, validate datasets, and freeze benchmark artifacts.",
+      "actual_files": ["training/answer_evaluation/*.py"],
+      "tests_evidence": ["tests/test_answer_evaluation_benchmark_freeze.py", "tests/test_dataset_v3_evaluation.py", "tests/test_benchmark_freeze_decision_gate.py"],
+      "limitations": ["They are offline analysis tools, not runtime application dependencies."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    },
+    {
+      "component_name": "semantic evaluation",
+      "implementation_status": "evidence_only",
+      "responsibility": "Used in evaluation scripts and optional similarity evaluator configuration; Step 34B found local semantic evaluation available for benchmark evidence.",
+      "actual_files": ["services/answer_evaluation/similarity_evaluator.py", "training/answer_evaluation/check_semantic_baseline.py", "docs/answer_evaluation_benchmark_freeze_decision_gate.md"],
+      "tests_evidence": ["tests/test_semantic_baseline_diagnostics.py", "docs/answer_evaluation_end_to_end_validation.md"],
+      "limitations": ["The default app import and default quiz adapter path do not eagerly load sentence_transformers; semantic runtime use requires explicit evaluator injection or embedding pipeline calls."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    },
+    {
+      "component_name": "trained classifier or fine-tuned model",
+      "implementation_status": "future_extension",
+      "responsibility": "Potential future answer evaluation approach discussed in analysis scripts; not implemented as runtime logic.",
+      "actual_files": ["services/answer_evaluation/models.py"],
+      "tests_evidence": [],
+      "limitations": ["Only EvaluatorType.TRAINED_CLASSIFIER enum value and future-analysis references exist; no classifier class, model artifact, training loop, or runtime integration was found."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    },
+    {
+      "component_name": "deployment/runtime packaging",
+      "implementation_status": "limitation",
+      "responsibility": "Local Streamlit app can run on a developer machine.",
+      "actual_files": ["run.bat", "requirements.txt", "README.md"],
+      "tests_evidence": [],
+      "limitations": ["No cloud deployment, authentication, production multi-user packaging, mobile app, or scalability infrastructure is implemented."],
+      "runtime_or_evaluation_only": "runtime"
+    },
+    {
+      "component_name": "browser-driven Streamlit E2E validation",
+      "implementation_status": "not_found",
+      "responsibility": "No browser-driven end-to-end validation suite was found.",
+      "actual_files": [],
+      "tests_evidence": ["docs/answer_evaluation_end_to_end_validation.md"],
+      "limitations": ["Step 38 validation used focused function-level tests with fake Streamlit harnesses."],
+      "runtime_or_evaluation_only": "evaluation-only"
+    }
+  ]
+}
